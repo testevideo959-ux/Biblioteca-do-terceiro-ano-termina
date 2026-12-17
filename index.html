@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b4c">
+  <title>Biblioteca • 3º Ano B</title>
+  <style>
+    :root{
+      --navy:#102b4c;--navy2:#173d68;--blue:#28649b;--gold:#d7b66d;
+      --gold-light:#f1dca6;--ink:#17283b;--muted:#718096;--paper:#f5f7fa;
+      --white:#fff;--line:#e5eaf0;--shadow:0 18px 55px rgba(16,43,76,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button{font:inherit}
+    .top-shell{background:radial-gradient(circle at 12% 12%,rgba(215,182,109,.12),transparent 28%),linear-gradient(135deg,#0d213b,#153b65 65%,#102b4c);color:#fff;overflow:hidden;position:relative}
+    .top-shell:before,.top-shell:after{content:"";position:absolute;border:1px solid rgba(215,182,109,.22);border-radius:50%;pointer-events:none}
+    .top-shell:before{width:440px;height:440px;right:-190px;top:-260px}
+    .top-shell:after{width:300px;height:300px;left:-190px;bottom:-210px}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    .intro{padding:58px 0 30px;text-align:center;position:relative;z-index:1}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;color:var(--gold-light);font-weight:750}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.08;color:var(--gold-light);font-size:clamp(2.1rem,5vw,4.1rem);max-width:850px;margin:17px auto 10px;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+    .class-name{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:700;letter-spacing:.08em;color:#f5dfaa;margin:0}
+    .exclusive{color:#dfc88f;letter-spacing:.28em;font-size:.7rem;font-weight:750;margin-top:12px}
+    .gold-rule{height:1px;width:min(270px,65%);margin:23px auto;background:linear-gradient(90deg,transparent,#c9a45a,transparent)}
+    .tagline{color:#d7e3f0;font-family:Georgia,serif;font-style:italic;font-size:1.05rem;margin:0}
+    .subtle-bird{position:absolute;right:5%;top:30px;color:rgba(231,204,143,.36);font-size:2.5rem;transform:rotate(-14deg)}
+    .leaf{position:absolute;left:5%;bottom:10px;color:rgba(149,190,170,.3);font-size:2.2rem;transform:rotate(25deg)}
+    main{padding-bottom:65px}
+    .section{margin:30px auto 0}
+    .section-heading{text-align:center;margin:0 0 19px}
+    .section-heading .kicker{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8b7444;font-weight:800}
+    .section-heading h2{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,2.35rem);font-weight:500;color:var(--navy);margin:6px 0}
+    .section-heading p{color:var(--muted);font-size:.92rem;margin:0}
+    .welcome-card{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:var(--shadow)}
+    .message-copy .mini-label{color:#9a7b3d;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .message-copy h3{font-family:Georgia,serif;color:var(--navy);font-size:1.65rem;font-weight:500;margin:9px 0}
+    .message-copy p{color:#66758a;line-height:1.7;margin:0;max-width:500px}
+    .music-player{background:linear-gradient(135deg,#102b4c,#1d4d7d);color:#fff;border-radius:19px;padding:17px;display:flex;align-items:center;gap:16px;min-height:132px}
+    .music-carousel{touch-action:pan-y;user-select:none}
+    .music-dots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}
+    .music-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#b9c5d2;cursor:pointer;transition:all .2s}
+    .music-dot.active{width:22px;border-radius:8px;background:#c9a85f}
+    .music-hint{text-align:center;color:#77869a;font-size:.72rem;margin-top:5px}
+
+    .disc-wrap{width:86px;height:86px;flex:0 0 86px;position:relative;display:grid;place-items:center}
+    .disc{width:78px;height:78px;border-radius:50%;background:repeating-radial-gradient(circle,#d7dce2 0 2px,#8e9aa8 3px 4px,#d9dee4 5px 7px);border:4px solid #dce2e9;box-shadow:0 5px 16px #071a2d88;position:relative}
+    .disc:before{content:"";position:absolute;inset:25px;border-radius:50%;background:radial-gradient(circle,#e9d69d 0 20%,#b08d4d 22% 50%,#e4c779 52% 100%);border:2px solid #fff8}
+    .disc.playing{animation:spin 3.2s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .tonearm{position:absolute;width:43px;height:5px;background:#e4c779;border-radius:8px;right:-2px;top:8px;transform:rotate(48deg);transform-origin:right center;box-shadow:0 1px 3px #071a2d}
+    .tonearm:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#e4c779;right:-5px;top:-4px}
+    .music-info{min-width:0;flex:1}
+    .music-info .label{font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:#c5d5e7}
+    .music-info h4{margin:5px 0 2px;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .music-info p{margin:0;color:#c5d5e7;font-size:.78rem}
+    .music-controls{display:flex;gap:8px;margin-top:12px;align-items:center}
+    .control{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.78rem}
+    .control:hover{background:#ffffff25}
+    .loop-note{font-size:.68rem;color:#d9c58e;margin-left:3px}
+    .recados{padding:25px 22px 23px;background:linear-gradient(135deg,#fff,#f7f9fc);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+    .video-stage{display:flex;align-items:center;justify-content:center;gap:0;min-height:360px;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+    .video-stage.dragging{cursor:grabbing}
+    .video-stage .video-main{touch-action:pan-y}
+    .video-stage .video-side{pointer-events:none}
+    .video-side{width:clamp(70px,15vw,150px);height:clamp(145px,26vw,250px);border-radius:16px;background:linear-gradient(145deg,#193c60,#7390aa);filter:blur(1px);opacity:.48;transform:scale(.88);box-shadow:0 12px 28px #102b4c25;overflow:hidden;flex-shrink:0}
+    .video-side:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(155deg,transparent,#071d35aa)}
+    .video-main{width:clamp(175px,28vw,250px);height:clamp(310px,49vw,445px);max-height:445px;border-radius:19px;position:relative;overflow:hidden;background:linear-gradient(160deg,#163e68,#7795ad 55%,#102b4c);border:3px solid #fff;box-shadow:0 18px 42px #102b4c35;display:grid;place-items:center;color:#fff;cursor:pointer;flex-shrink:0;transition:transform .45s}
+    .video-main:hover{transform:scale(1.015)}
+    .video-main:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071a2dcc,transparent 58%)}
+    .video-placeholder{position:relative;z-index:1;text-align:center;padding:16px}
+    .play-large{width:58px;height:58px;border:1px solid #ffffffb0;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:#ffffff20;font-size:1.4rem;backdrop-filter:blur(8px)}
+    .video-placeholder strong{display:block;font-family:Georgia,serif;font-size:1.18rem;font-weight:500}
+    .video-placeholder small{display:block;color:#e1eaf3;margin-top:5px}
+    .carousel-dots{display:flex;justify-content:center;gap:7px;margin-top:13px}
+    .carousel-dots span{width:6px;height:6px;background:#c8d1dc;border-radius:50%;transition:.2s}
+    .carousel-dots span.active{width:20px;border-radius:9px;background:#b38e4b}
+    .carousel-caption{text-align:center;color:#718096;font-size:.78rem;margin:10px 0 0}
+    .years{margin-top:43px}
+    .year-block{margin:0 0 46px;scroll-margin-top:20px}
+    .year-banner{min-height:170px;border-radius:22px;position:relative;overflow:hidden;padding:25px 30px;display:flex;align-items:center;background:linear-gradient(115deg,#102b4c,#1b5688);color:#fff;box-shadow:var(--shadow)}
+    .year-banner:before{content:"";position:absolute;right:-40px;top:-110px;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
+    .year-banner:after{content:"";position:absolute;right:35px;bottom:-65px;width:160px;height:160px;border-radius:80% 0 80% 0;border:1px solid #b4d1c055;transform:rotate(-28deg)}
+    .year-banner .year-text{position:relative;z-index:1}
+    .year-banner .year-text small{color:#d8e7f4;letter-spacing:.17em;text-transform:uppercase;font-size:.67rem;font-weight:700}
+    .year-banner h2{font-family:Georgia,serif;font-size:3.5rem;font-weight:500;color:#f0d99e;margin:3px 0}
+    .year-banner p{margin:0;color:#d5e4f2;font-size:.86rem}
+    .bird-mark{position:absolute;right:12%;top:25px;font-size:2rem;color:#d9c58e66;transform:rotate(-12deg)}
+    .gallery-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 13px}
+    .gallery-title h3{margin:0;font-family:Georgia,serif;color:var(--navy);font-size:1.25rem;font-weight:500}
+    .gallery-title span{font-size:.75rem;color:var(--muted)}
+    .photo-grid{columns:3 220px;column-gap:13px}
+    .photo-card{display:block;width:100%;break-inside:avoid;margin:0 0 13px;padding:0;border:0;border-radius:14px;overflow:visible;cursor:pointer;background:transparent;position:relative;isolation:isolate;box-shadow:0 4px 13px #102b4c0d;transition:transform .2s,box-shadow .2s}
+    .photo-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #102b4c1b}
+    .photo-card img{border-radius:14px;position:relative;z-index:1}
+    .photo-card .photo-hint{border-radius:0 0 14px 14px;z-index:2}
+    /* Foto marcada como importante: brilho dourado difuso, sem moldura. */
+    .photo-card.important-photo{z-index:3;transform:scale(1.035);margin-top:5px;margin-bottom:19px}
+    .photo-card.important-photo::before{content:"";position:absolute;z-index:0;pointer-events:none;inset:-13px;border-radius:22px;background:radial-gradient(ellipse at 50% 50%,#f6d77a88 0%,#e9bd5260 34%,#dba83a25 58%,transparent 76%);filter:blur(12px);opacity:.95;animation:goldenGlow 3.2s ease-in-out infinite alternate}
+    .photo-card.important-photo img{box-shadow:0 0 13px #f2d17a70,0 0 27px #d9a83d45}
+    .photo-card.important-photo .photo-hint{border-radius:0 0 14px 14px}
+    @keyframes goldenGlow{from{opacity:.62;filter:blur(10px)}to{opacity:1;filter:blur(15px)}}
+    .photo-card .placeholder{display:flex;align-items:center;justify-content:center;min-height:160px;color:#fff;font-family:Georgia,serif;font-size:1rem;text-align:center;padding:15px;background:linear-gradient(135deg,#244d75,#8ba6ba)}
+    .photo-card:nth-child(4n+2) .placeholder{min-height:235px;background:linear-gradient(145deg,#315d82,#9bb1c1)}
+    .photo-card:nth-child(5n+3) .placeholder{min-height:190px;background:linear-gradient(145deg,#183b61,#6e91aa)}
+    .photo-card:nth-child(7n+4) .placeholder{min-height:270px;background:linear-gradient(145deg,#476d88,#b1c1c8)}
+    .photo-card .photo-hint{position:absolute;inset:auto 0 0;padding:24px 12px 10px;background:linear-gradient(transparent,#102b4c99);color:#fff;font-size:.72rem;text-align:left;opacity:0;transition:opacity .2s}
+    .photo-card:hover .photo-hint{opacity:1}
+    .empty-note{background:#fff;border:1px dashed #c7d2df;border-radius:14px;padding:19px;text-align:center;color:#7a8797;font-size:.85rem}
+    footer{background:#102b4c;color:#d8e4ef;padding:28px 18px;text-align:center;font-size:.8rem}
+    footer strong{color:#f0d99e;font-family:Georgia,serif;font-size:1rem}
+    .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,20,35,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .modal.open{display:flex}
+    .modal-panel{width:min(760px,92vw);max-height:86vh;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #06172b66;position:relative;animation:pop .2s ease-out}
+    @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+    .modal-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--navy);font-size:.86rem}
+    .close-modal{width:34px;height:34px;border:0;border-radius:50%;background:#edf1f5;color:#203b58;cursor:pointer;font-size:1.2rem}
+    .modal-media{display:grid;place-items:center;padding:15px;background:#f3f6f9;min-height:230px}
+    .modal-media img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:8px}
+    .modal-media .modal-placeholder{width:min(100%,620px);height:min(62vh,430px);min-height:230px;border-radius:10px;background:linear-gradient(135deg,#244d75,#8ba6ba);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:1.2rem;text-align:center;padding:20px}
+    .video-modal .modal-panel{width:min(460px,92vw);background:#0d1e32}
+    .video-modal .modal-top{background:#0d1e32;color:#fff;border:0}
+    .video-modal .modal-media{background:#0d1e32;padding:10px}
+    .video-modal video{width:auto;max-width:100%;height:min(72vh,690px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:10px}
+    .video-modal .modal-placeholder{width:auto;aspect-ratio:9/16;height:min(68vh,600px);background:linear-gradient(145deg,#173d68,#7894aa)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:700px){
+      .intro{padding:48px 0 28px}.subtle-bird{right:4%;top:12px;font-size:1.7rem}.leaf{left:4%;font-size:1.6rem}
+      .welcome-card{grid-template-columns:1fr;padding:19px;gap:18px}
+      .music-player{min-height:120px}.video-stage{min-height:300px}.video-side{width:58px;height:155px}
+      .video-main{width:clamp(165px,48vw,220px);height:clamp(295px,84vw,390px)}
+      .recados{padding:20px 8px}.year-banner{min-height:145px;padding:20px}.year-banner h2{font-size:3rem}
+      .bird-mark{right:9%;top:18px}.photo-grid{columns:2 145px;column-gap:9px}.photo-card{margin-bottom:9px}
+      .photo-card .placeholder{min-height:135px}.photo-card:nth-child(4n+2) .placeholder{min-height:190px}
+      .photo-card:nth-child(5n+3) .placeholder{min-height:155px}.photo-card:nth-child(7n+4) .placeholder{min-height:215px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="top-shell">
+    <div class="wrap intro">
+      <span class="subtle-bird" aria-hidden="true">✧</span>
+      <span class="leaf" aria-hidden="true">❧</span>
+      <div class="eyebrow">✦ Uma experiência exclusiva ✦</div>
+      <h1>Bem-vindo à sua galeria de fotos</h1>
+      <p class="class-name">3º ANO B</p>
+      <div class="exclusive">EXCLUSIVO DA TURMA</div>
+      <div class="gold-rule"></div>
+      <p class="tagline">Memórias que merecem ser eternizadas.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-label="Mensagem e música">
+      <div class="welcome-card">
+        <div class="message-copy">
+          <div class="mini-label">Um espaço para recordar</div>
+          <h3>Uma mensagem especial</h3>
+          <p>Este espaço será dedicado a uma mensagem de boas-vindas ou lembrança da turma. O texto definitivo poderá ser colocado aqui depois.</p>
+        </div>
+        <div class="music-carousel" id="musicCarousel" aria-label="Playlist do Terceiro B">
+          <div class="music-player">
+            <div class="disc-wrap" aria-hidden="true">
+              <div class="disc" id="disc"></div><div class="tonearm"></div>
+            </div>
+            <div class="music-info">
+              <div class="label">PLAYLIST DO TERCEIRO B</div>
+              <h4 id="songTitle">Sonhos pra quem quiser</h4>
+              <div class="music-controls">
+                <button class="control" id="playPause" type="button" aria-label="Reproduzir música">▶ Play</button>
+                <span class="loop-note">↻ Loop</span>
+              </div>
+            </div>
+          </div>
+          <div class="music-dots" id="musicDots" aria-label="Selecionar música"></div>
+          <div class="music-hint">Deslize para o lado para trocar de música</div>
+        </div>
+        <audio id="backgroundMusic" preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Recados e memórias">
+      <div class="section-heading">
+        <div class="kicker">Mensagens de quem fez parte da caminhada</div>
+        <h2>Recados &amp; Memórias</h2>
+        <p>Palavras especiais dos professores e de pessoas importantes para a turma.</p>
+      </div>
+      <div class="recados">
+        <div class="video-stage" id="videoStage">
+          <div class="video-side" aria-hidden="true"></div>
+          <button class="video-main" id="featuredVideo" type="button" aria-label="Abrir vídeo de recado">
+            <span class="video-placeholder">
+              <span class="play-large">▶</span>
+              <strong>Um recado especial</strong>
+              <small>Vídeos dos professores</small>
+            </span>
+          </button>
+          <div class="video-side" aria-hidden="true"></div>
+        </div>
+        <div class="carousel-dots" id="carouselDots" aria-hidden="true"></div>
+        <p class="carousel-caption">As prévias passam automaticamente. Toque no vídeo para assistir.</p>
+      </div>
+    </section>
+
+    <div class="years">
+      <section class="year-block" id="ano-2026">
+        <div class="year-banner">
+          <div class="year-text"><small>Biblioteca • 3º Ano B</small><h2>2026</h2><p>Nossas memórias, nossa história.</p></div>
+          <span class="bird-mark" aria-hidden="true">✧ ❧</span>
+        </div>
+        <div class="gallery-title"><h3>Galeria de fotografias</h3><span>2026</span></div>
+        <div class="photo-grid" id="gallery-2026"></div>
+      </section>
+
+      <section class="year-block" id="ano-2025">
+        <div class="year-banner" style="background:linear-gradient(115deg,#173653,#356d91)">
+          <div class="year-text"><small>Biblioteca • 3º Ano B</small><h2>2025</h2><p>Momentos que continuam com a gente.</p></div>
+          <span class="bird-mark" aria-hidden="true">✧ ❧</span>
+        </div>
+        <div class="gallery-title"><h3>Galeria de fotografias</h3><span>2025</span></div>
+        <div class="photo-grid" id="gallery-2025"></div>
+      </section>
+
+      <section class="year-block" id="ano-2024">
+        <div class="year-banner" style="background:linear-gradient(115deg,#1c4261,#557d94)">
+          <div class="year-text"><small>Biblioteca • 3º Ano B</small><h2>2024</h2><p>Onde algumas das nossas lembranças começaram.</p></div>
+          <span class="bird-mark" aria-hidden="true">✧ ❧</span>
+        </div>
+        <div class="gallery-title"><h3>Galeria de fotografias</h3><span>2024</span></div>
+        <div class="photo-grid" id="gallery-2024"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer><strong>Biblioteca • 3º Ano B</strong><br>Uma coleção de momentos, pessoas e histórias.</footer>
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Visualização da fotografia">
+    <div class="modal-panel">
+      <div class="modal-top"><span id="photoModalTitle">Fotografia</span><button class="close-modal" type="button" data-close="photoModal" aria-label="Fechar">×</button></div>
+      <div class="modal-media" id="photoModalMedia"></div>
+    </div>
+  </div>
+
+  <div class="modal video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Assistir recado">
+    <div class="modal-panel">
+      <div class="modal-top"><span id="videoModalTitle">Recado especial</span><button class="close-modal" type="button" data-close="videoModal" aria-label="Fechar">×</button></div>
+      <div class="modal-media" id="videoModalMedia"></div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      COMO ADICIONAR AS FOTOS:
+      1. Coloque as imagens em imagens/2026/, imagens/2025/ ou imagens/2024/.
+      2. Acrescente o caminho de cada arquivo à lista correspondente abaixo.
+      3. Não existe uma quantidade fixa: basta acrescentar quantos caminhos forem necessários.
+      Exemplo normal: { src: "imagens/2026/foto-01.jpg", alt: "Foto da turma" }
+      Para destacar uma foto especial, acrescente important: true:
+      { src: "imagens/2024/foto-31-importante.jpg", alt: "Registro especial", important: true }
+    */
+    const photos = {
+      "2026": [
+        { src: "imagens/2026/foto-01.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-02.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-01.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-02.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-03.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-06.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-07.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-08.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-09.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-10.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-11.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-12.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-13.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-14.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-15.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-16.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-17.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-18.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-19.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-20.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-21.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-22.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-23.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-24.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-01.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-02.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-03.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-04.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-05.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-06.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-07.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-08.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-09.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-10.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-11.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-12.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-13.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-14.webp", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-nova-15.webp", alt: "Registro da turma — 2026" }
+      ,
+        { src: "imagens/2026/foto-2026-lote3-01.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-02.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-03.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-04.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-05.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-06.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-07.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-08.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-09.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote3-10.jpg", alt: "Registro da turma — 2026" }
+      ,
+        { src: "imagens/2026/foto-2026-lote4-01.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-02.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-03.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-04.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-05.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-06.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-07.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-08.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2026/foto-2026-lote4-09.jpg", alt: "Registro da turma — 2026" }
+      ,
+        { src: "imagens/2025/foto-2025-lote5-08.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2025/foto-2025-lote5-09.jpg", alt: "Registro da turma — 2026" },
+        { src: "imagens/2025/foto-2025-lote5-10.jpg", alt: "Registro da turma — 2026" }
+      ,
+        { src: "imagens/2026/foto-2026-lote7-01.jpg", alt: "Registro da turma — 2026" }
+      ],
+      "2025": [
+        { src: "imagens/2025/foto-01.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-02.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-03.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-04.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-05.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-06.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-07.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-08.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-09.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-10.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-11.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-12.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-13.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-14.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-15.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-16.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-17.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-18.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-19.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-20.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-01.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-02.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-03.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-04.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-05.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-06.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-07.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-08.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-09.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-10.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-12.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-13.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-30.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-38.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-39.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote3-01.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote3-02.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote3-03.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote3-04.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-21.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-22.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-25.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-26.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-27.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-28.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-importante-2025-02.webp", alt: "Registro da turma — 2025", important: true },
+        { src: "imagens/2025/imagem-importante-2025.jpg", alt: "Registro da turma — 2025", important: true }
+      ,
+        { src: "imagens/2025/foto-2025-lote5-01.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-02.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-03.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-04.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-05.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-06.jpg", alt: "Registro da turma — 2025" },
+        { src: "imagens/2025/foto-2025-lote5-07.jpg", alt: "Registro da turma — 2025" }
+      ,
+        { src: "imagens/2025/foto-2025-lote6-01.jpg", alt: "Registro da turma — 2025" }
+      ],
+      "2024": [
+        { src: "imagens/2024/foto-01.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-02.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-03.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-04.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-05.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-06.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-07.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-08.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-09.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-10.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-11.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-12.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-13.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-14.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-15.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-16.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-17.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-18.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-19.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-20.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-2024-01.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-2024-02.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-21.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-22.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-23.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-24.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-25.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-26.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-27.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-28.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-29.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-30.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-31-importante.jpg", alt: "Registro da turma — 2024", important: true },
+        { src: "imagens/2024/foto-34.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-35.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-36.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-37.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-38.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-39.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-40.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-41.jpg", alt: "Registro da turma — 2024" },
+        { src: "imagens/2024/foto-2024-lote8-01.jpg", alt: "Registro da turma — 2024" },
+      ]
+    };
+
+    /*
+      COMO ADICIONAR OS VÍDEOS:
+      Coloque os vídeos verticais em videos/professores/ e adicione cada um:
+      { src: "videos/professores/recado-01.mp4", title: "Recado da professora Ana" }
+      A prévia avança a cada 5 segundos. A lista repete continuamente.
+    */
+    const teacherVideos = [
+      { src: "videos/professores/recado-01.mp4", title: "Recado especial" },
+      { src: "videos/professores/recado-02.mp4", title: "Recado dos professores 02" },
+      { src: "videos/professores/recado-03.mp4", title: "Recado dos professores 03" },
+      { src: "videos/professores/recado-04.mp4", title: "Recado dos professores 04" }
+    ];
+
+    // Músicas da Playlist do Terceiro B. Adicione novas faixas nesta lista.
+    const musicTracks = [
+      { src: "musicas/sonhos-pra-quem-quiser.mp3", title: "Sonhos pra quem quiser" },
+      { src: "musicas/aquarela.mp3", title: "Aquarela" },
+      { src: "musicas/minha-vida.mp3", title: "Minha Vida" },
+      { src: "musicas/poema.mp3", title: "Poema" },
+      { src: "musicas/quando-bate-aquela-saudade.mp3", title: "Quando bate aquela saudade" },
+      { src: "musicas/eugoly.mp3", title: "Eugoly" },
+    ];
+
+    const placeholders = {
+      "2026": ["As fotos de 2026 aparecerão aqui", "Espaço para novas lembranças", "Galeria de 2026"],
+      "2025": ["As fotos de 2025 aparecerão aqui", "Espaço para novas lembranças", "Galeria de 2025"],
+      "2024": ["As fotos de 2024 aparecerão aqui", "Espaço para novas lembranças", "Galeria de 2024"]
+    };
+
+    function renderGalleries(){
+      Object.entries(photos).forEach(([year, items]) => {
+        const gallery = document.getElementById(`gallery-${year}`);
+        gallery.innerHTML = "";
+        if (!items.length) {
+          placeholders[year].forEach((label) => {
+            const card = document.createElement("div");
+            card.className = "photo-card";
+            card.innerHTML = `<div class="placeholder">${label}</div>`;
+            card.style.cursor = "default";
+            gallery.appendChild(card);
+          });
+          const note = document.createElement("div");
+          note.className = "empty-note";
+          note.textContent = "As fotografias deste ano serão adicionadas aqui.";
+          gallery.appendChild(note);
+          return;
+        }
+        // Embaralha a ordem visual sem excluir nenhuma fotografia.
+        const shuffled = [...items].sort(() => Math.random() - 0.5);
+        shuffled.forEach((photo, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = photo.important ? "photo-card important-photo" : "photo-card";
+          button.setAttribute("aria-label", photo.alt || `Abrir fotografia ${index + 1} de ${year}`);
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt || `Fotografia da biblioteca ${year}`;
+          img.loading = "lazy";
+          img.style.cssText = "display:block;width:100%;height:auto;max-height:520px;object-fit:cover";
+          const hint = document.createElement("span");
+          hint.className = "photo-hint";
+          hint.textContent = "Toque para ampliar";
+          button.append(img, hint);
+          button.addEventListener("click", () => openPhoto(photo, year));
+          gallery.appendChild(button);
+        });
+      });
+    }
+
+    const photoModal = document.getElementById("photoModal");
+    function openPhoto(photo, year){
+      const media = document.getElementById("photoModalMedia");
+      media.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt || `Fotografia de ${year}`;
+      media.appendChild(img);
+      document.getElementById("photoModalTitle").textContent = `Biblioteca • ${year}`;
+      photoModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id){
+      const modal = document.getElementById(id);
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      if(id === "videoModal"){
+        const video = document.querySelector("#videoModalMedia video");
+        if(video) video.pause();
+      }
+    }
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    [photoModal, document.getElementById("videoModal")].forEach(modal => {
+      modal.addEventListener("click", e => { if(e.target === modal) closeModal(modal.id); });
+    });
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape"){ closeModal("photoModal"); closeModal("videoModal"); }
+    });
+
+    let currentVideo = 0;
+    const featuredVideo = document.getElementById("featuredVideo");
+    const videoStage = document.getElementById("videoStage");
+    const dots = document.getElementById("carouselDots");
+    let autoAdvanceTimer = null;
+    let pointerStartX = null;
+    let pointerStartY = null;
+    let pointerMoved = false;
+    let suppressClick = false;
+    function renderVideoPreview(){
+      if(!teacherVideos.length){
+        featuredVideo.innerHTML = `<span class="video-placeholder"><span class="play-large">▶</span><strong>Um recado especial</strong><small>Os vídeos dos professores aparecerão aqui</small></span>`;
+        dots.innerHTML = "";
+        return;
+      }
+      const item = teacherVideos[currentVideo];
+      featuredVideo.innerHTML = `<video src="${item.src}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><span class="video-placeholder"><span class="play-large">▶</span><strong>${item.title || "Recado especial"}</strong><small>Toque para assistir</small></span>`;
+      const previewVideo = featuredVideo.querySelector("video");
+      previewVideo.currentTime = 0;
+      previewVideo.play().catch(() => {});
+      dots.innerHTML = "";
+      teacherVideos.forEach((_, i) => {
+        const dot = document.createElement("span");
+        if(i === currentVideo) dot.classList.add("active");
+        dots.appendChild(dot);
+      });
+    }
+    function goToVideo(nextIndex){
+      if(!teacherVideos.length) return;
+      currentVideo = (nextIndex + teacherVideos.length) % teacherVideos.length;
+      renderVideoPreview();
+      restartAutoAdvance();
+    }
+    function restartAutoAdvance(){
+      if(autoAdvanceTimer) clearInterval(autoAdvanceTimer);
+      if(teacherVideos.length > 1){
+        autoAdvanceTimer = setInterval(() => {
+          if(!document.getElementById("videoModal").classList.contains("open")){
+            currentVideo = (currentVideo + 1) % teacherVideos.length;
+            renderVideoPreview();
+          }
+        }, 5000);
+      }
+    }
+
+    // Navegação manual por toque ou mouse: deslize para os lados.
+    videoStage.addEventListener("pointerdown", (event) => {
+      if(event.target.closest("button") && event.target.closest("button") !== featuredVideo) return;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      pointerMoved = false;
+      videoStage.classList.add("dragging");
+    });
+    videoStage.addEventListener("pointerup", (event) => {
+      videoStage.classList.remove("dragging");
+      if(pointerStartX === null || !teacherVideos.length) return;
+      const deltaX = event.clientX - pointerStartX;
+      const deltaY = event.clientY - pointerStartY;
+      if(Math.abs(deltaX) > 38 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15){
+        pointerMoved = true;
+        suppressClick = true;
+        goToVideo(currentVideo + (deltaX < 0 ? 1 : -1));
+        setTimeout(() => { suppressClick = false; }, 250);
+      }
+      pointerStartX = null;
+      pointerStartY = null;
+    });
+    videoStage.addEventListener("pointercancel", () => {
+      videoStage.classList.remove("dragging");
+      pointerStartX = null;
+      pointerStartY = null;
+    });
+    videoStage.addEventListener("click", (event) => {
+      if(suppressClick){
+        event.stopPropagation();
+        event.preventDefault();
+        suppressClick = false;
+      }
+    }, true);
+
+    function openTeacherVideo(){
+      if(suppressClick) return;
+      const item = teacherVideos[currentVideo];
+      if(!item) return;
+      const media = document.getElementById("videoModalMedia");
+      media.innerHTML = "";
+      const video = document.createElement("video");
+      video.src = item.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      media.appendChild(video);
+      document.getElementById("videoModalTitle").textContent = item.title || "Recado especial";
+      document.getElementById("videoModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    featuredVideo.addEventListener("click", openTeacherVideo);
+    renderVideoPreview();
+    restartAutoAdvance();
+
+    const audio = document.getElementById("backgroundMusic");
+    const playPause = document.getElementById("playPause");
+    const disc = document.getElementById("disc");
+    const musicCarousel = document.getElementById("musicCarousel");
+    const musicDots = document.getElementById("musicDots");
+    const songTitle = document.getElementById("songTitle");
+    let currentTrack = 0;
+    let dragStartX = null;
+    let dragStartY = null;
+
+    function updateMusicButton(playing){
+      playPause.textContent = playing ? "Ⅱ Pausar" : "▶ Play";
+      playPause.setAttribute("aria-label", playing ? "Pausar música" : "Reproduzir música");
+      disc.classList.toggle("playing", playing);
+    }
+    function renderMusicDots(){
+      musicDots.innerHTML = "";
+      musicTracks.forEach((track,index)=>{
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "music-dot" + (index===currentTrack ? " active" : "");
+        dot.setAttribute("aria-label", "Tocar música " + (index+1) + ": " + track.title);
+        dot.addEventListener("click", ()=>selectTrack(index,true));
+        musicDots.appendChild(dot);
+      });
+    }
+    async function selectTrack(index, autoplay=false){
+      if(!musicTracks.length) return;
+      currentTrack = (index + musicTracks.length) % musicTracks.length;
+      const track = musicTracks[currentTrack];
+      audio.pause();
+      audio.src = track.src;
+      audio.currentTime = 0;
+      songTitle.textContent = track.title;
+      renderMusicDots();
+      updateMusicButton(false);
+      if(autoplay){
+        try{
+          await audio.play();
+          updateMusicButton(true);
+        }catch(e){
+          updateMusicButton(false);
+        }
+      }
+    }
+    playPause.addEventListener("click", async ()=>{
+      if(!musicTracks.length) return;
+      if(audio.paused){
+        try{ await audio.play(); updateMusicButton(true); }
+        catch(e){ alert("Não foi possível reproduzir esta música. Verifique o arquivo MP3."); }
+      }else{
+        audio.pause();
+        updateMusicButton(false);
+      }
+    });
+    audio.addEventListener("pause", ()=>updateMusicButton(false));
+    audio.addEventListener("play", ()=>updateMusicButton(true));
+    audio.addEventListener("ended", async ()=>{
+      audio.currentTime = 0;
+      try{ await audio.play(); }catch(e){ updateMusicButton(false); }
+    });
+
+    musicCarousel.addEventListener("pointerdown",(event)=>{
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+    });
+    musicCarousel.addEventListener("pointerup",(event)=>{
+      if(dragStartX===null || dragStartY===null) return;
+      const dx = event.clientX-dragStartX;
+      const dy = event.clientY-dragStartY;
+      dragStartX = dragStartY = null;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2){
+        selectTrack(currentTrack + (dx<0 ? 1 : -1), true);
+      }
+    });
+    musicCarousel.addEventListener("pointercancel",()=>{dragStartX=dragStartY=null;});
+    selectTrack(0,false);
+
+    renderGalleries();
+  </script>
+</body>
+</html>
