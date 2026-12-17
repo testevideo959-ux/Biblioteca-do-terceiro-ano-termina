@@ -1,0 +1,9 @@
+BIBLIOTECA • 3º ANO B
+
+Galeria de 2025: 56 fotografias incluídas.
+Galeria de 2024: 31 fotografias incluídas.
+A foto importante de 2024 foi integrada discretamente entre as demais, com brilho dourado suave e sem identificação especial para quem visita o site.
+
+Abra index.html para testar. Para publicar no Netlify, envie index.html junto com as pastas imagens, videos e musicas.
+
+Novo lote: 4 fotografias adicionadas à galeria de 2025.
